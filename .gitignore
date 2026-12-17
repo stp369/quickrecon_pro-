@@ -1,0 +1,14 @@
+# Output/results from running the script
+recon_*/
+results.json
+nmap/
+live/
+
+# Temp / scratch
+*.log
+*.tmp
+.rec_*
+
+# OS/editor junk
+.DS_Store
+*.swp

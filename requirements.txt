@@ -1,0 +1,40 @@
+# quickrecon_pro_v2.sh - dependency list
+#
+# This is a Bash script, not a Python package, so there is nothing to
+# `pip install`. The embedded Python snippets (page/parameter discovery,
+# results summary) use ONLY the Python 3 standard library:
+#   base64, glob, json, os, re, sys
+# No entries belong in a pip requirements.txt for this project; this file
+# instead documents the SYSTEM tools and wordlists the script needs on PATH.
+#
+# ---- Required system packages (Debian/Ubuntu/Kali names shown) ----
+# nmap            - port scanning + service/version detection
+# ffuf             - HTTP fuzzing: directories, extensions, vhosts, subdomains, params
+# gobuster         - directory/DNS/vhost/S3/GCS enumeration
+# curl             - hostname/redirect/extension probing
+# dnsutils         - provides `dig`, used by the dns_brute module
+# python3          - stdlib only, used for summary/parsing (no pip packages)
+# bash >= 4        - associative arrays, [[ ]], etc.
+# coreutils        - mktemp, paste, comm, tr, od, etc. (present on any normal Linux box)
+#
+# Debian / Ubuntu / Kali:
+#   sudo apt update && sudo apt install -y nmap ffuf gobuster curl dnsutils python3
+#
+# Arch:
+#   sudo pacman -S nmap ffuf gobuster curl bind python
+#
+# macOS (Homebrew):
+#   brew install nmap ffuf gobuster curl bind python3
+#
+# ---- Optional but recommended: wordlists ----
+# The script looks for wordlists under /usr/share/seclists/... and
+# /usr/share/wordlists/dirb/... first. Without SecLists it falls back to
+# dirb's bundled lists if present; without either, directory/extension/
+# vhost/subdomain/dns/bucket modules will report "no wordlist found" and
+# skip themselves.
+#
+# Debian/Ubuntu/Kali (seclists is in the Kali repos; on plain Debian/Ubuntu
+# you may need to add the Kali repo or clone it manually):
+#   sudo apt install -y seclists dirb
+#   # or, manually:
+#   git clone --depth 1 https://github.com/danielmiessler/SecLists.git /usr/share/seclists
