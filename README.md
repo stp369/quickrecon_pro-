@@ -98,16 +98,16 @@ anything after the IP is ignored).
 
 ```bash
 # Fully hands-off, fast, default modules
-sudo ./quickrecon_pro_v2.sh -f -a -m default 10.129.227.227
+sudo ./quickrecon_pro.sh -f -a -m default 10.129.227.227
 
 # Same, but with a known hostname for vhost/subdomain/dns modules
-sudo ./quickrecon_pro_v2.sh -f -a -m default -d example.htb 10.129.227.227
+sudo ./quickrecon_pro.sh -f -a -m default -d example.htb 10.129.227.227
 
 # Everything (except S3/GCS), interactive wordlist menus
-./quickrecon_pro_v2.sh -m all -d example.htb 10.129.227.227
+./quickrecon_pro.sh -m all -d example.htb 10.129.227.227
 
 # Just real DNS brute-force
-sudo ./quickrecon_pro_v2.sh -a -m dns_brute -d example.htb 10.129.227.227
+sudo ./quickrecon_pro.sh -a -m dns_brute -d example.htb 10.129.227.227
 ```
 
 ## Fast mode (`-f`)
